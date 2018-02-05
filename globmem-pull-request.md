@@ -1,3 +1,6 @@
+Draft message for
+[a pull request like this](https://github.com/AbsInt/CompCert/compare/master...CertiKOS:globmem)
+
 # RFC: stable memory block names for globals
 
 This switches to a more structured namespace for memory block identifiers:
