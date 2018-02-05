@@ -42,7 +42,7 @@ Notes:
   * In Initializers.v, it is no longer necessary for constval/transl_init to
     abuse Vptr to store the global identifier of referenced variables, since
     it is now possible to use a pointer value that makes sense.
-  * Since global pointers are now preserved by compilation,
+  * Since global pointers are preserved by compilation,
     it is now possible to use `val` directly in events,
     as demonstrated by our `globmem-eventval`
     [branch](https://github.com/CertiKOS/compcert/compare/globmem...globmem-eventval),
