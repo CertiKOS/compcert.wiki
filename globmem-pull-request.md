@@ -4,8 +4,15 @@ Draft message for
 # RFC: stable memory block names for globals
 
 This switches to a more structured namespace for memory block identifiers:
-a block id can either be the corresponding global `ident`, or a dynamically
-allocated `positive` similar to before.
+a block id can either be a global `ident` (new), or a dynamically
+allocated `positive` (as before).
+Using this approach, we can ensure that global environments always assign
+the same block identifier to a given global identifier, so that for all
+`ge1`, `ge2`, we have:
+
+    Genv.find_symbol ge1 id = Some b1 ->
+    Genv.find_symbol ge2 id = Some b2 ->
+    b1 = b2,
 
 ## Rationale
 
@@ -18,15 +25,11 @@ for globals are named in a consistent manner across modules. For instance,
     modules are consistent, arguing that they can always be made so by adding
     the necessary declarations of external functions and variables.
 
-These hacks/assumptions can be eliminated using our change, which ensures that:
+These hacks/assumptions can be eliminated using our changes.
 
-    Genv.find_symbol ge1 id = Some b1 ->
-    Genv.find_symbol ge2 id = Some b2 ->
-    b1 = b2,
+## Status
 
-for all ge1 ge2.
-
-## Plan
+We have updated all of CompCert v3.2 to use this new naming scheme.
 
 We plan to use these changes in our own ongoing work
 on compositional compilation,
@@ -34,10 +37,6 @@ and may tweak them further over the coming weeks.
 However, since these changes have a broader potential applicability
 and we're hoping for them to be merged in Compcert at some point,
 we wanted to collect some feedback as we go forward with that plan.
-
-## Changes
-
-We have updated all of CompCert v3.2 to use this new naming scheme.
 
 Notes:
   * In Initializers.v, it is no longer necessary for constval/transl_init to
@@ -48,6 +47,11 @@ Notes:
     as demonstrated by our `globmem-eventval`
     [branch](https://github.com/CertiKOS/compcert/compare/globmem...globmem-eventval),
     which defines `eventval := val`.
+  * With the uniform block naming convention,
+    it should be easier to define a linker for global environments
+    corresponding to the existing linker for programs,
+    and relating semantic and syntactic composition
+    (a missing piece in Compositional CompCert).
 
 Known remaining issues:
   * Our implementation of BMap using EMap may be problematic for the
