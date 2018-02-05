@@ -23,6 +23,15 @@ These hacks/assumptions can be eliminated using our change, which ensures that:
 
 for all ge1 ge2.
 
+## Plan
+
+We plan to use these changes in our own ongoing work
+on compositional compilation,
+and may tweak them further over the coming weeks.
+However, since these changes have a broader potential applicability
+and we're hoping for them to be merged in Compcert at some point,
+we wanted to collect some feedback as we go forward with that plan.
+
 ## Changes
 
 We have updated all of CompCert v3.2 to use this new naming scheme.
